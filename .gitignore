@@ -1,0 +1,4 @@
+# Local environments and generated interpreter files
+.venv/
+__pycache__/
+*.py[cod]

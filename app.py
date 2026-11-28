@@ -15,6 +15,16 @@ report = json.loads((MODELS/"metrics.json").read_text())
 scores = report["models"]
 st.caption(f"Data source · {report['source']} | Stratified 20% holdout")
 name = st.radio("Classifier",list(scores),horizontal=True)
+selected = scores[name]
+true_stays, false_alarms = selected["matrix"][0]
+missed, caught = selected["matrix"][1]
+st.caption(
+    f"Key insight · {name} scored {selected['Accuracy']:.2%} accuracy and "
+    f"{selected['Recall']:.2%} churn recall. The holdout contains "
+    f"{true_stays + false_alarms} stays and {missed + caught} churns. "
+    f"Correct stay predictions lift accuracy even though the model caught "
+    f"only {caught} of the {missed + caught} churns."
+)
 st.dataframe(pd.DataFrame(scores).T.drop(columns="matrix").astype(float).rename(columns={"F1":"F1-Score"}))
 @st.cache_resource
 def load_model(name, modified):

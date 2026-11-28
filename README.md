@@ -20,3 +20,7 @@ python -m venv .venv
 ```
 
 Open the local address printed by Streamlit. Subsequent sessions can skip installation and training after artifacts exist.
+
+## Key insight
+
+The synthetic holdout has 297 stays and 103 churns. Logistic regression correctly predicted 271 stays and 32 churns, giving 75.75% accuracy. It missed 71 churns, so recall was only 31.07%. Predicting Stay for everyone would already score 74.25% accuracy on this split.
